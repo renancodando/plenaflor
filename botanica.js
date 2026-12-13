@@ -131,8 +131,8 @@ export function pincel(c, semente = 154) {
               const l =
                 raio *
                 (1 -
-                  0.29 * pow(Math.abs(t), 3) +
-                  0.047 * dobra(t) +
+                  0.22 * pow(Math.abs(t), 3) +
+                  0.057 * dobra(t) +
                   0.102 * cos(t * 4 + i) +
                   0.25 * inclina * t);
               return [l * sin(t * 0.99), -l * cos(t * 0.99)];
@@ -143,7 +143,7 @@ export function pincel(c, semente = 154) {
             for (let j = -240; j <= 240; j++) p.lineTo(...borda(j / 240));
             p.bezierCurveTo(101, -7, 28, -23, -4, 9);
             c.shadowColor = "#330007b3";
-            c.shadowBlur = 10;
+            c.shadowBlur = 6;
             c.fillStyle = radial(3, 2, raio * 1.08, ...cores);
             c.fill(p);
             c.shadowBlur = 0;
@@ -151,7 +151,7 @@ export function pincel(c, semente = 154) {
               const t = j / 210,
                 [u, v] = borda(t);
               const z = dobra(t + 0.05) - dobra(t) + 0.43 * sin(8 * t + i);
-              const forte = z > 0 ? "#ffad62" : "#300005";
+              const forte = z > 0 ? "#ffbb83" : "#300005";
               c.globalAlpha = Math.min(0.36, Math.abs(z) * 0.19);
               curva(
                 `M0 1 C${u * 0.43 + 12 * inclina} ${v * 0.23} ${u * 0.92 + inclina * 40} ${v * 0.52} ${u} ${v}`,
@@ -182,12 +182,12 @@ export function pincel(c, semente = 154) {
             c.stroke(p);
           },
         );
-      miolo(34);
+      miolo(31);
     });
   }
   function tulipa(x, y, a, s) {
     local(x, y, a, s, s, () => {
-      for (let i = 0; i < 5; i++)
+      for (let i = 0; i < 6; i++)
         local(
           (i % 2 ? 1 : -1) * (16 - i * 4),
           -9 + i * 4,

@@ -1,4 +1,4 @@
-import { montarArte } from "./arte.js";
+import { ilustrador } from "./arte.js";
 import { produtos } from "./catalogo.js";
 import { iniciar, vitrine } from "./loja.js";
 iniciar();
@@ -6,24 +6,25 @@ iniciar();
 const arte = document.querySelector(".arte");
 const capa = document.querySelector(".capa");
 const reduzir = matchMedia("(prefers-reduced-motion:reduce)");
-const temas = [
-  ["#e20e03", 0],
-  ["#a81250", -33],
-  ["#a34b00", 36],
-  ["#652aa1", -78],
-  ["#a70021", -14],
-  ["#096459", 157],
-];
+import { edicoes } from "./edicoes.js";
+const desenhar = ilustrador();
 let atual = 0;
 function trocar(passo = 0) {
-  atual = (atual + passo + temas.length) % temas.length;
-  const [cor, matiz] = temas[atual];
+  atual = (atual + passo + edicoes.length) % edicoes.length;
+  const edicao = edicoes[atual];
+  const { cor, papel } = edicao;
   document.documentElement.style.setProperty("--cor", cor);
-  arte.style.filter = matiz ? "hue-rotate(" + matiz + "deg)" : "none";
+  document.documentElement.style.setProperty("--papel", papel);
+  desenhar(arte, edicao);
   document.querySelector("#edicao").textContent = "0" + (atual + 1) + " / 06";
   const painel = document.querySelector("aside");
   painel.innerHTML = [0, 1]
-    .map((i) => vitrine(produtos[(atual * 2 + i) % produtos.length], true))
+    .map((i) =>
+      vitrine(
+        produtos.find((p) => p.id === edicao.produtos[i]) || produtos[i],
+        true,
+      ),
+    )
     .join("");
   if (passo && !reduzir.matches) {
     arte.animate(
@@ -46,7 +47,7 @@ trocar();
 document
   .querySelectorAll("[data-passo]")
   .forEach((b) => (b.onclick = () => trocar(+b.dataset.passo)));
-montarArte(arte);
+
 capa.onpointermove = (e) => {
   if (reduzir.matches || e.pointerType === "touch") return;
   const x = e.clientX / innerWidth - 0.5;
