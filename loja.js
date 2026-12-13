@@ -1,7 +1,7 @@
 import { loja, produtos } from "./catalogo.js";
 const dinheiro = (n) => "R$ " + n.toLocaleString("pt-BR");
 export function vitrine(p, destaque = false) {
-  return `<button class="item" data-id="${p.id}" aria-haspopup="dialog"><span class="foto" style="--fundo:${p.fundo}"><img width="418" height="418" ${destaque ? "src" : "data-src"}="produtos/${p.id}.webp" alt="${p.flores}" loading="${destaque ? "eager" : "lazy"}"></span><span class="legenda"><strong>${p.nome}</strong><span>${dinheiro(p.preco)}</span><span class="mais" aria-hidden="true">+</span></span>${destaque ? "" : `<span class="ingredientes">${p.flores}</span>`}</button>`;
+  return `<button class="item" data-id="${p.id}" aria-haspopup="dialog"><span class="foto" style="--fundo:${p.fundo}"><img width="418" height="418" ${destaque ? "src" : "data-src"}="produtos/${p.id}.webp" alt="${p.flores}" fetchpriority="${destaque ? "high" : "auto"}" loading="${destaque ? "eager" : "lazy"}"></span><span class="legenda"><strong>${p.nome}</strong><span>${dinheiro(p.preco)}</span><span class="mais" aria-hidden="true">+</span></span>${destaque ? "" : `<span class="ingredientes">${p.flores}</span>`}</button>`;
 }
 export function iniciar() {
   const filtros = document.querySelector(".filtros");
@@ -35,7 +35,15 @@ export function iniciar() {
     botao.onclick = () => filtrar(nome);
     filtros.append(botao);
   }
-  filtrar("Todos");
+  const entrada = new IntersectionObserver(
+    ([evento]) => {
+      if (!evento.isIntersecting) return;
+      entrada.disconnect();
+      if (!filtros.querySelector("[aria-pressed=true]")) filtrar("Todos");
+    },
+    { rootMargin: "460px" },
+  );
+  entrada.observe(document.querySelector("#colecao"));
   return montarPainel();
 }
 

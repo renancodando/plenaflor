@@ -24,6 +24,16 @@ A arte em três camadas é construída em Canvas por `botanica.js` e `buque.js`.
 
 Chromium em Linux, com larguras de 320, 390, 768, 844, 1440 e 2560 px. Os ensaios cobriram troca de edição, visão ampliada, navegação por teclado, filtros, sacola, entrega, persistência de itens, cartão, posição das flores, pôster e links de pedido e orçamento. O destino do WhatsApp foi verificado sem enviar mensagens.
 
+Lighthouse 12.8.2, perfil mobile padrão, Chromium headless e servidor HTTP local. Cada linha representa uma execução durante o desenvolvimento. INP em teste separado de dez toques com web-vitals em 390 × 844, DPR 2. Os resultados de laboratório variam e não substituem dados de campo.
+
+| Etapa | Desempenho | Acessibilidade | LCP | CLS | TBT | INP |
+|---|---:|---:|---:|---:|---:|---:|
+| Primeira medição com o ateliê | 67 | 100 | 2,32 s | 0 | 2.735 ms | 520 ms |
+| Montagem sob demanda | 75 | 100 | 2,87 s | 0 | 822 ms | 112 ms |
+| Priorização da vitrine e carregamento gradual da grade | 92 | 100 | 3,01 s | 0 | 138 ms | 112 ms |
+
+O LCP final ficou acima da meta de 2,5 s. O elemento registrado foi a foto de um produto em destaque. Se mudar os destaques da primeira edição, atualize também as duas dicas opcionais de pré-carregamento em `index.html`.
+
 ## Histórico da versão anterior (c7fee1c)
 
 Lighthouse 12.8.2 mobile em Chromium headless, servidor HTTP local. Uma execução após otimizações registrou desempenho 99, acessibilidade 100, LCP 1,84 s, CLS 0 e TBT 71 ms. Na rodada anterior, desempenho 95 e LCP 2,66 s. Um ensaio separado de dez toques em viewport 390 × 844 com web-vitals registrou INP de 128 ms. São amostras de laboratório, sem dados de campo.

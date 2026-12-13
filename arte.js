@@ -3,7 +3,9 @@ export function ilustrador() {
   return function renderizar(destino, edicao, detalhe = false) {
     cancelar?.();
     if (!destino) return;
-    const largura = destino.clientWidth;
+    const largura = detalhe
+      ? destino.clientWidth
+      : Math.min(2200, innerWidth) * (innerWidth <= 760 ? 0.68 : 0.5);
     const escala = detalhe
       ? Math.max(3, Math.min(6, (largura * devicePixelRatio) / 240))
       : Math.min(2.25, Math.max(1, (largura * devicePixelRatio) / 540));

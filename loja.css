@@ -442,3 +442,11 @@ dialog::backdrop {
 dialog .foto img {
   filter: none;
 }
+.grade:empty {
+  min-height: 100svh;
+}
+@media (max-width: 760px) {
+  aside .foto img {
+    filter: none;
+  }
+}
