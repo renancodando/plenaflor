@@ -34,13 +34,19 @@
     <link rel="stylesheet" href="loja.css" />
     <link rel="stylesheet" href="editorial.css" />
     <link rel="stylesheet" href="estudo.css" />
+    <link rel="stylesheet" href="atelie.css" />
     <script type="module" src="editorial.js"></script>
   </head>
   <body>
     <header>
-      <button class="menu" aria-haspopup="dialog">
-        <span aria-hidden="true"></span>Menu
-      </button>
+      <div class="inicio">
+        <button class="menu" aria-haspopup="dialog">
+          <span aria-hidden="true"></span>Menu
+        </button>
+        <a class="compor" href="#atelie"
+          ><span aria-hidden="true"></span> <span>Ateliê</span></a
+        >
+      </div>
       <a class="marca" href="./">RNCWEB</a>
       <button class="sacola" aria-haspopup="dialog">
         <svg
@@ -101,6 +107,46 @@
           ><button aria-label="Próxima edição" data-passo="1">→</button>
         </div>
         <aside aria-label="Destaques do catálogo"></aside>
+      </section>
+      <section id="atelie" aria-labelledby="titulo-atelie">
+        <div class="conceito">
+          <div class="indice">
+            <span class="florete" aria-hidden="true"></span> Ateliê de flores
+          </div>
+          <h2 id="titulo-atelie">Do seu<br /><i>jeito.</i></h2>
+          <p>Combine até três espécies e escolha a fita do seu buquê.</p>
+          <a href="#colecao" class="prontos">Ver buquês prontos ↓</a>
+        </div>
+        <div class="bancada">
+          <div class="orbita" aria-hidden="true"></div>
+          <canvas
+            id="arranjo"
+            width="620"
+            height="720"
+            role="img"
+            aria-label="Composição floral"
+          ></canvas>
+        </div>
+        <div class="escolhas">
+          <div class="linha-atelie">
+            <span>Escolha as flores</span
+            ><output aria-live="polite" id="contagem"></output>
+          </div>
+          <div
+            class="mostruario"
+            role="group"
+            aria-label="Espécies disponíveis"
+          ></div>
+          <div class="linha-atelie">
+            <span>Fita de cetim</span><span id="cor-fita"></span>
+          </div>
+          <div class="fitas" role="group" aria-label="Cor da fita"></div>
+          <a class="orcamento" target="_blank" rel="noopener noreferrer"
+            >Pedir orçamento <span aria-hidden="true">→</span></a
+          >
+          <small>Preço e disponibilidade pelo WhatsApp.</small>
+          <div id="sugestao"></div>
+        </div>
       </section>
       <section id="colecao" aria-labelledby="titulo">
         <div class="cabecalho-colecao">

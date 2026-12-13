@@ -92,7 +92,7 @@ function montarPainel() {
     abrir(
       "Menu",
       `
-<nav><a href="#">Em plena flor</a><a href="#colecao">Comprar buquês</a><button data-cartao>Escrever cartão</button><button data-sacola>Minha sacola</button></nav>
+<nav><a href="#">Em plena flor</a><a href="#atelie">Ateliê de flores</a><a href="#colecao">Comprar buquês</a><button data-cartao>Escrever cartão</button><button data-sacola>Minha sacola</button></nav>
 <details><summary>Como funciona a entrega?</summary><p>Se preferir receber em casa, informe seu bairro na sacola. Confirmamos a disponibilidade das flores, o endereço e o horário pelo WhatsApp. A retirada é gratuita.</p></details>`,
     ),
   );

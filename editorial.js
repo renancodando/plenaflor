@@ -94,3 +94,14 @@ capa.addEventListener(
   },
   { passive: true },
 );
+
+const atelie = document.querySelector("#atelie");
+const proximidade = new IntersectionObserver(
+  ([entrada]) => {
+    if (!entrada.isIntersecting) return;
+    proximidade.disconnect();
+    import("./atelie.js").then(({ iniciarAtelie }) => iniciarAtelie(escolher));
+  },
+  { rootMargin: "300px" },
+);
+proximidade.observe(atelie);

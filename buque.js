@@ -1,3 +1,4 @@
+import { fita, raminho } from "./acabamentos.js";
 import { pincel } from "./botanica.js";
 import { especies } from "./especies.js";
 
@@ -45,32 +46,6 @@ function amaranto(p, origem = 205) {
   }
 }
 
-function fita(p, cor) {
-  const { curva, linear } = p;
-  const seda = (x, y, u, v) =>
-    linear(x, y, u, v, "#3a0709", cor, "#ffca9f", cor, "#420710", cor);
-  curva(
-    "M353 501Q421 501 439 558T535 605L505 619L507 638Q440 612 420 560Q405 524 353 511",
-    seda(396, 529, 493, 601),
-  );
-  curva(
-    "M352 493Q459 426 432 503Q415 562 352 508L367 505Q424 527 419 485Q407 480 363 510",
-    seda(361, 469, 448, 527),
-  );
-  curva(
-    "M361 509Q405 551 392 597L381 652L410 638Q444 566 374 497",
-    seda(368, 569, 431, 566),
-  );
-  curva(
-    "M281 498Q319 503 361 488L370 519Q320 540 280 526Q286 512 281 498",
-    seda(313, 493, 323, 534),
-  );
-  curva(
-    "M346 485Q363 477 374 487Q368 510 379 522Q358 530 343 519Q353 505 346 485",
-    seda(342, 515, 379, 500),
-  );
-}
-
 export function desenhar(tela, camada, escala, { tipo, cor }) {
   const c = tela.getContext("2d", { willReadFrequently: true });
   c.scale(escala, escala);
@@ -98,6 +73,8 @@ export function desenhar(tela, camada, escala, { tipo, cor }) {
     return;
   }
   if (camada === 1) {
+    raminho(c, pincel(c, 452), 253, 214, -0.25, 1.07);
+    raminho(c, pincel(c, 837), 386, 356, 1.2, 0.77);
     if (tipo === "papoula" || tipo === "rosa") amaranto(p);
     else {
       folha(250, 340, -2.88, 0.92);
@@ -138,5 +115,6 @@ export function desenhar(tela, camada, escala, { tipo, cor }) {
     if (tipo === "cosmo" || tipo === "girassol")
       abrir("cosmo", 243, 350, 0.3, 0.54, 0.49);
   }
-  fita(p, cor);
+  raminho(c, pincel(c, 430), 321, 455, -0.59, 0.87);
+  fita(c, p, cor);
 }

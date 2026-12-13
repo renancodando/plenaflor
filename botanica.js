@@ -132,7 +132,7 @@ export function pincel(c, semente = 154) {
                 raio *
                 (1 -
                   0.22 * pow(Math.abs(t), 3) +
-                  0.057 * dobra(t) +
+                  0.048 * dobra(t) +
                   0.102 * cos(t * 4 + i) +
                   0.25 * inclina * t);
               return [l * sin(t * 0.99), -l * cos(t * 0.99)];
@@ -177,8 +177,20 @@ export function pincel(c, semente = 154) {
               "#370000b8",
             );
             c.fill(p);
+            c.fillStyle = linear(
+              -70,
+              0,
+              65,
+              4,
+              "#fff1d46e",
+              "#fff1d400",
+              "#5c00002a",
+              "#ffd39716",
+              "#37000065",
+            );
+            c.fill(p);
             c.lineWidth = 1;
-            c.strokeStyle = "#fff4c770";
+            c.strokeStyle = "#fff4c799";
             c.stroke(p);
           },
         );
@@ -278,6 +290,27 @@ export function pincel(c, semente = 154) {
           1.4,
         );
       }
+      for (let lado of [-1, 1]) {
+        for (let i = 0; i < 6; i++) {
+          const y = i * 13 - 5,
+            x = lado * (70 - i * 6);
+          const d = `M${y * 0.21} ${y} q${x * 0.55} ${-44 + i * 4} ${x} ${-25 + i * 3}`;
+          curva(d, "#7d170836", 4);
+          curva(d, "#ffedd7b0", 1.1);
+        }
+      }
+      c.fillStyle = linear(
+        -45,
+        60,
+        42,
+        -21,
+        "#fffbe000",
+        "#fffbea72",
+        "#fffbe000",
+        "#fffde045",
+        "#f4ac6700",
+      );
+      c.fill(forma);
       c.restore();
       c.strokeStyle = "#ffccac";
       c.lineWidth = 1.3;

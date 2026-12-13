@@ -1,0 +1,461 @@
+.inicio,
+.compor {
+  display: flex;
+  align-items: center;
+}
+.inicio {
+  gap: 1.18em;
+}
+.compor {
+  gap: 0.45em;
+  font-size: 0.87em;
+  min-height: 44px;
+}
+.compor span:first-child {
+  font: 1.36em Arial;
+  color: var(--cor);
+  transition: rotate 0.72s;
+}
+.compor:hover span:first-child {
+  rotate: 160deg;
+}
+.compor:hover {
+  color: var(--cor);
+}
+.capa:before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0 24% 0 0;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse 49% 65% at 66% 41%,
+    color-mix(in srgb, var(--cor) 10%, transparent),
+    transparent 94%
+  );
+}
+.arte .camada-0 {
+  filter: drop-shadow(0.4cqw 0.63cqw 0.42cqw #40210229);
+}
+.folhear button {
+  border: 1px solid #21191666;
+  width: clamp(44px, 3.7vw, 74px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+}
+.folhear button:hover {
+  border-color: var(--cor);
+}
+.folhear {
+  gap: 0.7em;
+}
+.folhear .trilha {
+  margin-right: 0.6em;
+}
+#atelie {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 26% 45% 29%;
+  align-items: center;
+  container-type: inline-size;
+  background: radial-gradient(
+    ellipse at 46% 30%,
+    #7a3843,
+    #441722 49%,
+    #260a13 93%
+  );
+  color: #fff1dd;
+  --dourado: #ffcb9a;
+  padding: clamp(42px, 5vw, 98px) 3.4%;
+  overflow: clip;
+}
+#atelie :focus-visible {
+  outline-color: var(--dourado);
+}
+.conceito {
+  z-index: 1;
+}
+.conceito h2 {
+  font: 8cqw/0.95 var(--titulo);
+  letter-spacing: -0.09em;
+  margin: 0.38em 0 0.58em;
+  white-space: nowrap;
+}
+.conceito h2 i {
+  font-size: 1.2em;
+  color: var(--dourado);
+  padding-left: 0.16em;
+}
+.conceito .florete {
+  --cor: var(--dourado);
+}
+.conceito p {
+  font-size: clamp(16px, 1.45cqw, 29px);
+  letter-spacing: -0.035em;
+  line-height: 1.5;
+  max-width: 22ch;
+  margin-bottom: 2em;
+}
+.prontos {
+  font-size: clamp(13px, 1.1cqw, 24px);
+  border-bottom: 1px solid #fff1dd91;
+  padding-bottom: 0.45em;
+}
+.bancada {
+  position: relative;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  aspect-ratio: 0.83;
+}
+.orbita {
+  width: 93%;
+  height: 94%;
+  position: absolute;
+  border-radius: 55% 55% 48% 48%/42% 42% 58% 58%;
+  border: 1px solid #ffc59c50;
+  box-shadow:
+    0 0 0 6px #431321,
+    0 0 0 7px #ffcc9c26;
+  background: radial-gradient(ellipse at center, #ffae7c1c, transparent 72%);
+}
+.orbita:after,
+.orbita:before {
+  content: "✦";
+  color: var(--dourado);
+  position: absolute;
+  top: 0;
+  left: 50%;
+  background: #652b36;
+  padding: 0.28em;
+  line-height: 1;
+  translate: -50% -50%;
+}
+.orbita:after {
+  top: 100%;
+  background: #41151f;
+}
+#arranjo {
+  width: 106%;
+  position: absolute;
+  filter: drop-shadow(0.8cqw 1.35cqw 0.9cqw #19030a8c);
+  transition:
+    opacity 0.55s,
+    scale 0.8s cubic-bezier(0.23, 0.82, 0.18, 1);
+}
+#arranjo:not([data-pronto]) {
+  opacity: 0;
+  scale: 0.81;
+}
+.escolhas {
+  padding-left: 9%;
+  z-index: 1;
+}
+.linha-atelie {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 500 clamp(14px, 1.32cqw, 28px) var(--texto);
+  letter-spacing: -0.035em;
+  padding-bottom: 0.75em;
+  border-bottom: 1px solid #ffdbba59;
+}
+.linha-atelie > :last-child {
+  font-size: 0.78em;
+  color: var(--dourado);
+  margin: 0;
+}
+.mostruario {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25cqw 0.8cqw;
+  margin: 1.3cqw 0 2cqw;
+}
+.mostruario button {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.4em;
+  font-size: clamp(12px, 1.03cqw, 22px);
+  letter-spacing: -0.03em;
+}
+.mostruario button:before {
+  position: absolute;
+  content: "";
+  top: 0;
+  left: 10%;
+  width: 80%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffdec00c;
+  box-shadow: inset 0 0 0 1px #ffdbba38;
+  transition:
+    background 0.35s,
+    box-shadow 0.35s;
+}
+.mostruario button[aria-pressed="true"]:before {
+  background: #ffe5bf28;
+  box-shadow: inset 0 0 0 1px var(--dourado);
+}
+.mostruario button[aria-pressed="true"]:after {
+  position: absolute;
+  content: "✓";
+  color: #401121;
+  background: var(--dourado);
+  width: 1.4em;
+  line-height: 1.4;
+  top: 1%;
+  right: 8%;
+  border-radius: 50%;
+}
+.mostruario canvas {
+  position: relative;
+  width: 80%;
+  height: auto;
+  transition: transform 0.56s cubic-bezier(0.19, 0.99, 0.27, 1.3);
+}
+.mostruario button:hover canvas {
+  transform: scale(1.15) rotate(-15deg);
+}
+.fitas {
+  display: flex;
+  gap: 0.65em;
+  margin: 0.5em 0 1.1em;
+}
+.fitas button {
+  width: max(44px, 3.7cqw);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+.fitas button:before {
+  content: "";
+  width: 72%;
+  aspect-ratio: 1;
+  background:
+    linear-gradient(
+      125deg,
+      #0007,
+      transparent 27%,
+      #fff9 44%,
+      transparent 61%,
+      #0005
+    ),
+    var(--seda);
+  border-radius: 50%;
+}
+.fitas button[aria-pressed="true"]:before {
+  outline: 1px solid var(--dourado);
+  outline-offset: 4px;
+}
+.orcamento {
+  background: #ffedda;
+  color: #3c0e1a;
+  padding: 1em 1.2em;
+  font-size: clamp(15px, 1.42cqw, 27px);
+  font-weight: 650;
+  letter-spacing: -0.05em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: border-radius 0.45s;
+}
+.orcamento:hover {
+  border-radius: 2em;
+}
+.orcamento span {
+  font: 1.42em/0.7 Arial;
+}
+.escolhas small {
+  display: block;
+  font-size: clamp(12px, 0.97cqw, 21px);
+  margin-top: 0.65em;
+  line-height: 1.4;
+  color: #ffe3cb;
+}
+#sugestao button {
+  display: flex;
+  width: 100%;
+  gap: 0.75em;
+  align-items: center;
+  text-align: left;
+  margin-top: 1.3em;
+  padding-top: 0.9em;
+  border-top: 1px solid #ffdbba59;
+  font-size: clamp(13px, 1.21cqw, 23px);
+  letter-spacing: -0.035em;
+}
+#sugestao img {
+  width: clamp(48px, 4.5cqw, 86px);
+  height: auto;
+}
+#sugestao small {
+  margin: 0 0 0.3em;
+  color: var(--dourado);
+}
+#sugestao button span:last-child {
+  margin-left: auto;
+  font: 1.6em Arial;
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  #atelie {
+    grid-template-columns: 24% 43% 33%;
+    padding-inline: 2.5%;
+  }
+  .escolhas {
+    padding-left: 5%;
+  }
+}
+@media (max-width: 760px) {
+  .inicio {
+    gap: 0;
+  }
+  .compor span:first-child {
+    display: none;
+  }
+  .compor {
+    font-size: 13px;
+  }
+  .menu {
+    min-width: 35px;
+  }
+  #atelie {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 32px 5%;
+  }
+  .conceito h2 {
+    font-size: 13cqw;
+    margin: 0.45em 0 0.6em;
+  }
+  .conceito .indice {
+    font-size: clamp(9px, 2.35vw, 14px);
+    gap: 0.46em;
+    letter-spacing: 0.056em;
+  }
+  .conceito p {
+    font-size: clamp(13px, 3.5vw, 18px);
+    line-height: 1.4;
+    margin-bottom: 1em;
+  }
+  .prontos {
+    font-size: clamp(11px, 3.1vw, 15px);
+  }
+  .bancada {
+    width: 125%;
+    margin-left: -10%;
+  }
+  .escolhas {
+    padding: 0;
+    grid-column: 1/-1;
+    margin-top: 29px;
+  }
+  .mostruario {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 2px;
+    margin: 16px 0 22px;
+  }
+  .mostruario button {
+    font-size: clamp(10px, 2.65vw, 15px);
+    letter-spacing: -0.035em;
+  }
+  .mostruario canvas {
+    width: 98%;
+  }
+  .mostruario button:before {
+    width: 100%;
+    left: 0;
+  }
+  .mostruario button[aria-pressed="true"]:after {
+    right: 0;
+    top: -4px;
+  }
+  .fitas {
+    margin: 0.25em 0 0.62em;
+  }
+  .linha-atelie {
+    font-size: 16px;
+  }
+  .atalho {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .folhear {
+    gap: 0.4em;
+  }
+  .folhear button {
+    font-size: 22px;
+  }
+}
+@media (max-width: 370px) {
+  .compor {
+    font-size: 11px;
+  }
+  .mostruario button {
+    font-size: 9px;
+  }
+  .folhear {
+    gap: 3px;
+  }
+  .lupa {
+    left: 59%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    #atelie {
+      view-timeline: --mesa;
+    }
+    .bancada {
+      animation: montagem linear both;
+      animation-timeline: --mesa;
+      animation-range: entry 0% entry 90%;
+    }
+    @keyframes montagem {
+      from {
+        translate: 0 7%;
+        rotate: 8deg;
+        scale: 0.92;
+      }
+      to {
+        translate: 0;
+        rotate: 0deg;
+        scale: 1;
+      }
+    }
+  }
+}
+.compor span:first-child {
+  width: 1em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    var(--cor) 0deg 13deg,
+    transparent 14deg 30deg
+  );
+}
+.orcamento span {
+  rotate: -45deg;
+}
+.orbita:after,
+.orbita:before {
+  background: none;
+}
+@media (max-width: 760px) {
+  .conceito p {
+    width: 91%;
+  }
+  .bancada {
+    width: 119%;
+    margin-left: -7%;
+  }
+}
+@media (max-width: 360px) {
+  .chamada {
+    bottom: 47%;
+  }
+}
