@@ -8,6 +8,7 @@ export const loja = {
 export const produtos = [
   {
     id: "pessego",
+    avif: true,
     nome: "Peônias",
     flores: "Peônias marfim, ranúnculos em tons de pêssego e eucalipto",
     grupo: "Delicados",
@@ -16,6 +17,7 @@ export const produtos = [
   },
   {
     id: "afeto",
+    avif: true,
     nome: "Tulipas",
     flores: "Tulipas cor-de-rosa, flores de cera e laço de cetim",
     grupo: "Românticos",

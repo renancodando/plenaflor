@@ -450,3 +450,7 @@ dialog .foto img {
     filter: none;
   }
 }
+
+.foto picture {
+  display: contents;
+}

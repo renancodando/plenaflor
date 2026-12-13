@@ -1,7 +1,14 @@
 import { loja, produtos } from "./catalogo.js";
 const dinheiro = (n) => "R$ " + n.toLocaleString("pt-BR");
+function foto(p, adiar = false) {
+  const base = "produtos/" + p.id;
+  const imagem = `<img width="418" height="418" ${adiar ? "data-src" : "src"}="${base}.webp" alt="${p.flores}" fetchpriority="${adiar ? "auto" : "high"}" loading="${adiar ? "lazy" : "eager"}">`;
+  if (!p.avif) return imagem;
+  return `<picture><source type="image/avif" ${adiar ? "data-srcset" : "srcset"}="${base}.avif">${imagem}</picture>`;
+}
+
 function vitrine(p, destaque = false) {
-  return `<button class="item" data-id="${p.id}" aria-haspopup="dialog"><span class="foto" style="--fundo:${p.fundo}"><img width="418" height="418" ${destaque ? "src" : "data-src"}="produtos/${p.id}.webp" alt="${p.flores}" fetchpriority="${destaque ? "high" : "auto"}" loading="${destaque ? "eager" : "lazy"}"></span><span class="legenda"><strong>${p.nome}</strong><span>${dinheiro(p.preco)}</span><span class="mais" aria-hidden="true">+</span></span>${destaque ? "" : `<span class="ingredientes">${p.flores}</span>`}</button>`;
+  return `<button class="item" data-id="${p.id}" aria-haspopup="dialog"><span class="foto" style="--fundo:${p.fundo}">${foto(p, !destaque)}</span><span class="legenda"><strong>${p.nome}</strong><span>${dinheiro(p.preco)}</span><span class="mais" aria-hidden="true">+</span></span>${destaque ? "" : `<span class="ingredientes">${p.flores}</span>`}</button>`;
 }
 export function destaques(edicao) {
   const destaques = edicao.produtos
@@ -19,6 +26,8 @@ export function iniciar() {
       for (const entrada of entradas)
         if (entrada.isIntersecting) {
           const foto = entrada.target;
+          const fonte = foto.previousElementSibling;
+          if (fonte?.dataset.srcset) fonte.srcset = fonte.dataset.srcset;
           foto.src = foto.dataset.src;
           fotos.unobserve(foto);
         }
@@ -130,7 +139,7 @@ function montarPainel() {
     abrir(
       p.nome,
       `
- <div class="foto" style="--fundo:${p.fundo}"><img alt="${p.flores}" src="produtos/${p.id}.webp"></div>
+ <div class="foto" style="--fundo:${p.fundo}">${foto(p)}</div>
  <p>${p.flores}.</p>
  <div class="linha"><b>${dinheiro(p.preco)}</b><span>Cartão incluso</span></div>
  <button class="acao" id="incluir">Adicionar à sacola <span>+</span></button>
