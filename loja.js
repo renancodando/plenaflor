@@ -1,7 +1,16 @@
 import { loja, produtos } from "./catalogo.js";
 const dinheiro = (n) => "R$ " + n.toLocaleString("pt-BR");
-export function vitrine(p, destaque = false) {
+function vitrine(p, destaque = false) {
   return `<button class="item" data-id="${p.id}" aria-haspopup="dialog"><span class="foto" style="--fundo:${p.fundo}"><img width="418" height="418" ${destaque ? "src" : "data-src"}="produtos/${p.id}.webp" alt="${p.flores}" fetchpriority="${destaque ? "high" : "auto"}" loading="${destaque ? "eager" : "lazy"}"></span><span class="legenda"><strong>${p.nome}</strong><span>${dinheiro(p.preco)}</span><span class="mais" aria-hidden="true">+</span></span>${destaque ? "" : `<span class="ingredientes">${p.flores}</span>`}</button>`;
+}
+export function destaques(edicao) {
+  const destaques = edicao.produtos
+    .map((id) => produtos.find((p) => p.id === id))
+    .filter(Boolean);
+  return [...new Set([...destaques, ...produtos])]
+    .slice(0, 2)
+    .map((p) => vitrine(p, true))
+    .join("");
 }
 export function iniciar() {
   const filtros = document.querySelector(".filtros");

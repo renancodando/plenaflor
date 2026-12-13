@@ -5,18 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Em plena flor — RNCWEB</title>
     <meta name="author" content="RNCWEB" />
-    <link
-      rel="preload"
-      as="image"
-      href="produtos/pessego.webp"
-      fetchpriority="high"
-    />
-    <link
-      rel="preload"
-      as="image"
-      href="produtos/afeto.webp"
-      fetchpriority="high"
-    />
     <link rel="icon" href="data:," />
     <link
       rel="preload"
@@ -81,7 +69,7 @@
         <div class="arte" aria-hidden="true"></div>
         <div class="indice">
           <span class="florete" aria-hidden="true"></span
-          ><span id="especie"></span>
+          ><span id="especie">Edição 01  /  Papoula</span>
         </div>
         <h1><span>Em</span><span>plena</span><i>flor.</i></h1>
         <button class="lupa" aria-label="Ver de perto" aria-haspopup="dialog">
@@ -121,7 +109,10 @@
           ><button aria-label="Edição anterior" data-passo="-1">←</button
           ><button aria-label="Próxima edição" data-passo="1">→</button>
         </div>
-        <aside aria-label="Destaques do catálogo"></aside>
+        <!-- prettier-ignore -->
+        <aside aria-label="Destaques do catálogo">
+<button class="item" data-id="pessego" aria-haspopup="dialog"><span class="foto" style="--fundo:#f9bfcc"><img width="418" height="418" src="produtos/pessego.webp" alt="Peônias marfim, ranúnculos em tons de pêssego e eucalipto" fetchpriority="high" loading="eager"></span><span class="legenda"><strong>Peônias</strong><span>R$ 289</span><span class="mais" aria-hidden="true">+</span></span></button><button class="item" data-id="afeto" aria-haspopup="dialog"><span class="foto" style="--fundo:#e4e0dc"><img width="418" height="418" src="produtos/afeto.webp" alt="Tulipas cor-de-rosa, flores de cera e laço de cetim" fetchpriority="high" loading="eager"></span><span class="legenda"><strong>Tulipas</strong><span>R$ 189</span><span class="mais" aria-hidden="true">+</span></span></button>
+        </aside>
       </section>
       <section id="atelie" aria-labelledby="titulo-atelie">
         <div class="conceito">

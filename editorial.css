@@ -21,9 +21,11 @@
   font-display: swap;
 }
 :root {
-  --papel: #faf7f2;
+  --papel: #fcf8f1;
   --tinta: #090806;
-  --cor: #e20e03;
+  --cor: #d5140b;
+  --pagina: 0;
+  --total: 6;
   --texto: Inter, Arial, sans-serif;
   --titulo: Bodoni, Georgia, serif;
 }

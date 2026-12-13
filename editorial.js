@@ -1,7 +1,6 @@
 import { instalarLente } from "./lente.js";
 import { ilustrador } from "./arte.js";
-import { produtos } from "./catalogo.js";
-import { iniciar, vitrine } from "./loja.js";
+import { iniciar, destaques } from "./loja.js";
 import { edicoes } from "./edicoes.js";
 import { iniciarEstudo } from "./estudo.js";
 
@@ -29,13 +28,8 @@ function trocar(passo = 0) {
     numero + " / " + String(edicoes.length).padStart(2, "0");
   document.querySelector("#especie").textContent =
     "Edição " + numero + "  /  " + edicao.flor;
-  const destaques = edicao.produtos
-    .map((id) => produtos.find((p) => p.id === id))
-    .filter(Boolean);
-  painel.innerHTML = [...new Set([...destaques, ...produtos])]
-    .slice(0, 2)
-    .map((p) => vitrine(p, true))
-    .join("");
+  const html = destaques(edicao);
+  if (passo || painel.innerHTML.trim() !== html) painel.innerHTML = html;
   if (!document.querySelector("#estudo").open) desenhar(arte, edicao);
   atualizarEstudo();
   if (passo && !reduzir.matches) {
