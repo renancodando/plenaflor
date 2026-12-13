@@ -483,7 +483,7 @@
 .hastes button:active {
   cursor: grabbing;
 }
-.hastes button:is(:hover, :focus-visible, :active) {
+.hastes button:is(:focus-visible, :active) {
   outline: 1px solid #fff6da;
   outline-offset: 1px;
   box-shadow: 0 0 0 4px #280d2326;
@@ -533,5 +533,24 @@
   }
   #atelie {
     padding-top: 26px;
+  }
+}
+.mostruario:empty {
+  min-height: 17cqw;
+}
+.fitas:empty {
+  min-height: max(44px, 3.7cqw);
+}
+#sugestao:empty {
+  min-height: max(80px, 7cqw);
+}
+@media (max-width: 760px) {
+  .mostruario:empty {
+    min-height: calc(16cqw + 18px);
+  }
+}
+@media (max-width: 450px) {
+  .arte .camada-0 {
+    filter: none;
   }
 }

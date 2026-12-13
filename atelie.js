@@ -62,7 +62,8 @@ export function iniciarAtelie(escolher) {
       if (mudou) aplicar(anterior[i], 1 - t);
       aplicar(novas[i], t);
     }
-    estender(fitas.get(cor));
+    const laco = partes.get(fitas.get(cor));
+    if (laco) c.drawImage(laco, 0, 464, 620, 256);
   }
   function transicao() {
     cancelAnimationFrame(quadro);
@@ -175,7 +176,9 @@ export function iniciarAtelie(escolher) {
         const parte = document.createElement("canvas");
         const especie = tipos.includes(chave);
         parte.width = especie ? 440 : 620 * resolucao;
-        parte.height = especie ? 440 : 720 * resolucao;
+        parte.height = especie
+          ? 440
+          : (chave === "base" ? 720 : 256) * resolucao;
         if (especie) prepararFlor(parte, chave);
         else prepararBase(parte, chave === "base" ? null : chave);
         guardar({ chave, parte });

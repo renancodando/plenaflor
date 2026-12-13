@@ -408,3 +408,58 @@ body {
     align-self: center;
   }
 }
+.arte {
+  pointer-events: auto;
+  cursor: zoom-in;
+}
+.arte canvas {
+  pointer-events: none;
+}
+.vidro {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 5;
+  width: clamp(144px, 13vw, 235px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--papel);
+  overflow: hidden;
+  box-shadow: 0 10px 38px #27130636;
+  opacity: 0;
+  scale: 0.55;
+  transition:
+    opacity 0.16s,
+    scale 0.4s cubic-bezier(0.16, 0.85, 0.23, 1.18);
+}
+.vidro.visivel {
+  opacity: 1;
+  scale: 1;
+}
+.vidro canvas {
+  width: 100%;
+}
+.vidro:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid #fff9;
+  box-shadow:
+    inset 2px 3px 8px #ffffffe0,
+    inset -3px -5px 8px #18030042;
+  background: linear-gradient(
+    125deg,
+    #fff6,
+    transparent 28%,
+    transparent 75%,
+    #fff5
+  );
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .arte[data-flor] {
+    cursor: crosshair;
+  }
+}

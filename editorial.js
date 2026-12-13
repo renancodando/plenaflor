@@ -1,3 +1,4 @@
+import { instalarLente } from "./lente.js";
 import { ilustrador } from "./arte.js";
 import { produtos } from "./catalogo.js";
 import { iniciar, vitrine } from "./loja.js";
@@ -10,10 +11,12 @@ const capa = document.querySelector(".capa");
 const reduzir = matchMedia("(prefers-reduced-motion:reduce)");
 const desenhar = ilustrador();
 const painel = document.querySelector("aside");
+const ocultar = instalarLente(arte, document.querySelector(".lupa"));
 let atual = 0;
 const atualizarEstudo = iniciarEstudo(() => atual, trocar, escolher);
 
 function trocar(passo = 0) {
+  ocultar();
   atual = (atual + passo + edicoes.length) % edicoes.length;
   const edicao = edicoes[atual];
   const numero = String(atual + 1).padStart(2, "0");
@@ -33,7 +36,7 @@ function trocar(passo = 0) {
     .slice(0, 2)
     .map((p) => vitrine(p, true))
     .join("");
-  desenhar(arte, edicao);
+  if (!document.querySelector("#estudo").open) desenhar(arte, edicao);
   atualizarEstudo();
   if (passo && !reduzir.matches) {
     painel.querySelectorAll(".foto img").forEach((foto, i) =>
@@ -56,6 +59,9 @@ function trocar(passo = 0) {
     );
   }
 }
+document.querySelector("#estudo").addEventListener("close", () => {
+  if (arte.dataset.flor !== edicoes[atual].tipo) desenhar(arte, edicoes[atual]);
+});
 trocar();
 document
   .querySelectorAll("[data-passo]")
@@ -96,12 +102,18 @@ capa.addEventListener(
 );
 
 const atelie = document.querySelector("#atelie");
+let inicializado = false;
+function ativarAtelie() {
+  if (inicializado) return;
+  inicializado = true;
+  proximidade.disconnect();
+  import("./atelie.js").then(({ iniciarAtelie }) => iniciarAtelie(escolher));
+}
+document.querySelector(".compor").addEventListener("click", ativarAtelie);
 const proximidade = new IntersectionObserver(
   ([entrada]) => {
-    if (!entrada.isIntersecting) return;
-    proximidade.disconnect();
-    import("./atelie.js").then(({ iniciarAtelie }) => iniciarAtelie(escolher));
+    if (entrada.isIntersecting) ativarAtelie();
   },
-  { rootMargin: "300px" },
+  { rootMargin: "0px 0px -132px 0px" },
 );
 proximidade.observe(atelie);

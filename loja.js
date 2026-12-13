@@ -1,7 +1,7 @@
 import { loja, produtos } from "./catalogo.js";
 const dinheiro = (n) => "R$ " + n.toLocaleString("pt-BR");
 export function vitrine(p, destaque = false) {
-  return `<button class="item" data-id="${p.id}" aria-haspopup="dialog"><span class="foto" style="--fundo:${p.fundo}"><img width="418" height="418" ${destaque ? "src" : "data-src"}="produtos/${p.id}.webp" alt="${p.flores}" loading="${destaque ? "eager" : "lazy"}"></span><span class="legenda"><strong>${p.nome}</strong><span>${dinheiro(p.preco)}</span><span class="mais" aria-hidden="true">+</span></span></button>`;
+  return `<button class="item" data-id="${p.id}" aria-haspopup="dialog"><span class="foto" style="--fundo:${p.fundo}"><img width="418" height="418" ${destaque ? "src" : "data-src"}="produtos/${p.id}.webp" alt="${p.flores}" loading="${destaque ? "eager" : "lazy"}"></span><span class="legenda"><strong>${p.nome}</strong><span>${dinheiro(p.preco)}</span><span class="mais" aria-hidden="true">+</span></span>${destaque ? "" : `<span class="ingredientes">${p.flores}</span>`}</button>`;
 }
 export function iniciar() {
   const filtros = document.querySelector(".filtros");
@@ -40,7 +40,9 @@ export function iniciar() {
 }
 
 function montarPainel() {
-  const painel = document.querySelector("dialog"),
+  const painel = document.querySelector(
+      "dialog[aria-labelledby=painel-titulo]",
+    ),
     conteudo = painel.querySelector(".conteudo");
   const quantidades = new Map();
   let cartao = "",
@@ -56,6 +58,14 @@ function montarPainel() {
   function atualizar() {
     const total = [...quantidades.values()].reduce((a, b) => a + b, 0);
     document.querySelector("#total").textContent = total;
+    const retomar = document.querySelector(".retomar");
+    retomar.hidden = total === 0;
+    const valor = produtos.reduce(
+      (soma, p) => soma + p.preco * (quantidades.get(p.id) || 0),
+      0,
+    );
+    retomar.textContent =
+      "Sacola (" + total + ")   ·   " + dinheiro(valor) + "  →";
     document
       .querySelector(".sacola")
       .setAttribute("aria-label", "Sacola, " + total + " itens");

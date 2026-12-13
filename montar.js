@@ -4,10 +4,10 @@ import { fita, raminho } from "./acabamentos.js";
 
 export function prepararBase(tela, cor) {
   const c = tela.getContext("2d", { willReadFrequently: true });
-  c.scale(tela.width / 620, tela.height / 720);
+  c.scale(tela.width / 620, tela.height / (cor ? 256 : 720));
   const p = pincel(c);
   if (cor) {
-    p.local(-43, 31, 0.005, 1, 1, () => fita(c, p, cor));
+    p.local(-43, -433, 0.005, 1, 1, () => fita(c, p, cor));
   } else {
     for (let i = 0; i < 16; i++) {
       const a = (i - 7.5) / 8,
@@ -46,7 +46,10 @@ if (typeof document === "undefined") {
       self.postMessage({ parte, chave }, [parte]);
     }
     for (const cor of [null, ...cores]) {
-      const tela = new OffscreenCanvas(620 * resolucao, 720 * resolucao);
+      const tela = new OffscreenCanvas(
+        620 * resolucao,
+        (cor ? 256 : 720) * resolucao,
+      );
       prepararBase(tela, cor);
       enviar(tela, cor || "base");
     }

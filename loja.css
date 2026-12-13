@@ -375,3 +375,70 @@ output {
 .grade img {
   filter: none;
 }
+.grade .item {
+  align-self: start;
+}
+.grade .item .foto {
+  position: relative;
+}
+.ingredientes {
+  display: block;
+  color: #554b45;
+  line-height: 1.45;
+  margin-top: 0.65em;
+  max-width: 43ch;
+  font-size: clamp(14px, 1.04vw, 20px);
+  letter-spacing: -0.015em;
+}
+.grade .legenda {
+  justify-content: flex-start;
+  gap: 0.8em;
+  margin-top: 0.25em;
+}
+.grade .legenda strong {
+  margin-right: auto;
+}
+.retomar:not([hidden]) {
+  position: sticky;
+  bottom: 16px;
+  z-index: 3;
+  display: block;
+  background: var(--tinta);
+  color: var(--papel);
+  padding: 1em 1.6em;
+  box-shadow: 0 8px 18px #20000024;
+  border-radius: 100px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  white-space: pre;
+  margin: 32px 0 0 auto;
+}
+.retomar:hover {
+  background: var(--cor);
+}
+.grade {
+  counter-reset: produto;
+}
+.grade .foto:before {
+  position: absolute;
+  top: 4%;
+  left: 4%;
+  counter-increment: produto;
+  content: counter(produto, decimal-leading-zero);
+  z-index: 1;
+  font: 600 12px var(--texto);
+  letter-spacing: 0.04em;
+}
+.grade .foto img {
+  padding: 4%;
+}
+#colecao {
+  background: var(--papel);
+}
+dialog::backdrop {
+  backdrop-filter: none;
+  background: #21160f70;
+}
+dialog .foto img {
+  filter: none;
+}
