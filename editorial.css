@@ -62,3 +62,22 @@ aside .legenda strong{font-size:1.25em}
 .arte canvas:last-child{animation:brisa 5.7s -3s ease-in-out infinite alternate-reverse}
 @keyframes brisa{from{rotate:-.6deg}to{rotate:.55deg}}
 }
+.chamada span{rotate:-45deg;font:1.16em/1 Arial,sans-serif}
+h1{left:1.7%;font-size:min(14cqw,23cqh)}
+h1 i{padding-left:.1em}
+@media(max-width:760px){
+h1{left:3%;font-size:20vw}
+.arte{left:39%;width:68%;top:3%;height:59%;transform:none}
+.arte canvas{mask-image:linear-gradient(black 95%,transparent 99.9%)}
+}
+@media(max-width:760px){.arte{left:41%;height:60%;top:3%}.arte canvas{mask-image:none}.sacola span{display:flex;align-items:center}.sacola{min-width:44px}}
+.arte.pausa canvas{animation-play-state:paused}
+@media(prefers-reduced-motion:no-preference){
+.arte{animation:entrada 1s cubic-bezier(.14,.75,.24,1)}
+@keyframes entrada{from{translate:0 6%;rotate:5deg}}
+@supports(animation-timeline:view()){
+.capa{view-timeline:--pagina}
+.arte{animation:virar linear both;animation-timeline:--pagina;animation-range:exit 0% exit 100%}
+@keyframes virar{to{translate:4% 13%;scale:1.07}}
+}
+}

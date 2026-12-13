@@ -41,37 +41,41 @@ export function pincel(c,semente=154) {
  }
  function papoula(x,y,a,s,h,cores){
  local(x,y,a,s,h,()=>{
- for(let i=0;i<7;i++)local(0,0,i*.9+.12,1,1,()=>{
- const raio=101+sorte()*19
- const inclinacao=sorte()-.5
- // A borda ondulada e o brilho das pregas seguem a mesma direção radial.
- function perfil(t){
- const onda=sin(t*17+i)+.48*sin(t*39)+.25*cos(t*78+i)+.09*sin(t*170)
- return raio*(1-.27*pow(Math.abs(t),4)+.043*onda+.062*cos(t*6+i)+.11*inclinacao*t)
+ for(let i=0;i<7;i++)local(0,0,[0,2.1,4.4,1.18,3.26,5.43,2.1][i]+sorte()*.32,1,1,()=>{
+ const raio=(i===6?67:96)+sorte()*21
+ const inclina=sorte()-.5
+ const dobra=(t)=>sin(t*11+i+cos(7*t))+.5*sin(t*28+i)+.25*cos(t*57+i)+.14*sin(t*137)+.1*sin(t*214+i)
+ const borda=(t)=>{
+ const l=raio*(1-.29*pow(Math.abs(t),3)+.047*dobra(t)+.102*cos(t*4+i)+.25*inclina*t)
+ return [l*sin(t*.99),-l*cos(t*.99)]
  }
- const p=new Path2D();p.moveTo(0,0)
- for(let n=-160;n<=160;n++){
- const t=n/160,l=perfil(t)
- p.lineTo(l*sin(t*.79),-l*cos(t*.79))
+ let p=new Path2D()
+ p.moveTo(-4,9)
+ p.bezierCurveTo(-20,-25,-97,-10,...borda(-1))
+ for(let j=-240;j<=240;j++)p.lineTo(...borda(j/240))
+ p.bezierCurveTo(101,-7,28,-23,-4,9)
+ c.shadowColor='#330007b3';c.shadowBlur=10
+ c.fillStyle=radial(3,2,raio*1.08,...cores);c.fill(p);c.shadowBlur=0
+ for(let j=-210;j<=210;j++){
+ const t=j/210,[u,v]=borda(t)
+ const z=dobra(t+.05)-dobra(t)+.43*sin(8*t+i)
+ const forte=z>0?'#ffad62':'#300005'
+ c.globalAlpha=Math.min(.36,Math.abs(z)*.19)
+ curva(`M0 1 C${u*.43+12*inclina} ${v*.23} ${u*.92+inclina*40} ${v*.52} ${u} ${v}`,forte,1.2)
+ c.globalAlpha=sorte()*.37
+ curva(`M${u} ${v} q${inclina*13} ${9+sorte()*11} ${-u*.33} ${-v*.38}`,sorte()>.42?'#ffcf9b':'#710507',.44)
  }
- p.closePath()
- c.shadowColor='#3e090697';c.shadowBlur=6
- c.fillStyle=radial(-3,2,raio*1.1,...cores);c.fill(p);c.shadowBlur=0
- c.clip(p)
- for(let j=-235;j<236;j++){
- const t=j/235,b=t*.79,l=perfil(t)+2,x=l*sin(b),y=-l*cos(b)
- const brilho=.48*cos(t*17+i)+.29*cos(t*39)+.18*sin(78*t+i)+.09*cos(170*t)+.43*sin(t*6+i)+sorte()*.38-.24
- c.globalAlpha=Math.min(.8,Math.abs(brilho)*.56)
- curva('M0 0 Q'+(x*.46+inclinacao*24)+' '+(y*.58)+' '+x+' '+y,brilho>0?'#ffcd87':'#260009',.72)
- }
- c.globalAlpha=1;c.lineWidth=1.2;c.strokeStyle='#fff4c779';c.stroke(p)
+ c.globalAlpha=1
+ c.fillStyle=linear(0,-raio,0,-20,'#fff4d014','#5000000a','#40000064','#370000b8')
+ c.fill(p)
+ c.lineWidth=1;c.strokeStyle='#fff4c770';c.stroke(p)
  })
  miolo(34)
  })
  }
  function tulipa(x,y,a,s){
  local(x,y,a,s,s,()=>{
- for(let i=0;i<5;i++)local((i%2?1:-1)*(23-i*5),-9+i*4,(i%2?1:-1)*(.53-i*.12),1,1,()=>{
+ for(let i=0;i<5;i++)local((i%2?1:-1)*(16-i*4),-9+i*4,(i%2?1:-1)*(.53-i*.12),1,1,()=>{
  let p=curva('M0 43 C-38 30 -38 -39 -14 -55 Q-2 -62 10 -54 C39 -48 38 25 0 43',linear(-30,4,29,-5,'#57121a','#ffecd2','#fff6df','#f1a569','#98041a'))
  c.clip(p)
  for(let j=-24;j<=24;j+=.55){
@@ -91,8 +95,8 @@ export function pincel(c,semente=154) {
  c.save();c.clip(forma)
  for (let i=0;i<450;i++){
  const a=i/450*volta,t=cos(13*a+sin(a*6))+.32*cos(54*a)+.15*sin(117*a)+sorte()*.2
- c.globalAlpha=Math.abs(t)*.38
- curva('M0 0 Q'+(54*cos(a)-14)+' '+(40*sin(a)-15)+' '+112*cos(a)+' '+112*sin(a),t>0?'#ffedc3':'#ab1006',1.4)
+ c.globalAlpha=Math.abs(t)*.13
+ curva('M0 0 Q'+(48*cos(a)-28)+' '+(40*sin(a)-4)+' '+112*cos(a)+' '+112*sin(a),t>0?'#ffedc3':'#ab1006',1.4)
  }
  c.restore();c.strokeStyle='#ffccac';c.lineWidth=1.3;c.stroke(forma)
  curva('M0 0Q9 35 21 94','#ffc392',1.5)
@@ -104,4 +108,15 @@ export function pincel(c,semente=154) {
  })
  }
  return {ponto,local,curva,linear,radial,sorte,haste,folha,miolo,papoula,tulipa,anturio}
+}
+export function granulo(tela){
+ const c=tela.getContext('2d')
+ const pixels=c.getImageData(0,0,tela.width,tela.height)
+ const d=pixels.data
+ for(let i=0;i<d.length;i+=4){
+ if(!d[i+3])continue
+ const v=(Math.random()+Math.random()-1)*26
+ d[i]+=v;d[i+1]+=v;d[i+2]+=v
+ }
+ c.putImageData(pixels,0,0)
 }

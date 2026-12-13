@@ -1,4 +1,4 @@
-import {desenhar} from './buque.js'
+import {montarArte} from './arte.js'
 import {produtos} from './catalogo.js'
 import {iniciar,vitrine} from './loja.js'
 iniciar()
@@ -23,16 +23,19 @@ function trocar(passo=0){
 }
 trocar()
 document.querySelectorAll('[data-passo]').forEach(b=>b.onclick=()=>trocar(+b.dataset.passo))
-const escala=Math.min(2.4,Math.max(1,arte.offsetWidth*devicePixelRatio/540))
-for(let i=0;i<3;i++){
- const tela=document.createElement('canvas')
- tela.width=540*escala;tela.height=630*escala
- desenhar(tela,i,escala)
- arte.append(tela)
-}
+montarArte(arte)
 capa.onpointermove=e=>{
  if(reduzir.matches||e.pointerType==='touch')return
  const x=e.clientX/innerWidth-.5
  arte.style.rotate=x*4+'deg'
 }
 capa.onpointerleave=()=>arte.style.rotate=''
+let inicio
+capa.addEventListener('touchstart',e=>inicio=e.touches[0],{passive:true})
+capa.addEventListener('touchend',e=>{
+ if(!inicio)return
+ const dx=inicio.clientX-e.changedTouches[0].clientX
+ const dy=inicio.clientY-e.changedTouches[0].clientY
+ if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*2)trocar(Math.sign(dx))
+ inicio=null
+},{passive:true})
