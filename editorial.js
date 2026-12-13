@@ -1,45 +1,58 @@
 import { ilustrador } from "./arte.js";
 import { produtos } from "./catalogo.js";
 import { iniciar, vitrine } from "./loja.js";
-iniciar();
+import { edicoes } from "./edicoes.js";
+import { iniciarEstudo } from "./estudo.js";
 
+const escolher = iniciar();
 const arte = document.querySelector(".arte");
 const capa = document.querySelector(".capa");
 const reduzir = matchMedia("(prefers-reduced-motion:reduce)");
-import { edicoes } from "./edicoes.js";
 const desenhar = ilustrador();
+const painel = document.querySelector("aside");
 let atual = 0;
+const atualizarEstudo = iniciarEstudo(() => atual, trocar, escolher);
+
 function trocar(passo = 0) {
   atual = (atual + passo + edicoes.length) % edicoes.length;
   const edicao = edicoes[atual];
-  const { cor, papel } = edicao;
-  document.documentElement.style.setProperty("--cor", cor);
-  document.documentElement.style.setProperty("--papel", papel);
-  desenhar(arte, edicao);
-  document.querySelector("#edicao").textContent = "0" + (atual + 1) + " / 06";
-  const painel = document.querySelector("aside");
-  painel.innerHTML = [0, 1]
-    .map((i) =>
-      vitrine(
-        produtos.find((p) => p.id === edicao.produtos[i]) || produtos[i],
-        true,
-      ),
-    )
+  const numero = String(atual + 1).padStart(2, "0");
+  const estilo = document.documentElement.style;
+  estilo.setProperty("--cor", edicao.cor);
+  estilo.setProperty("--papel", edicao.papel);
+  estilo.setProperty("--pagina", atual);
+  estilo.setProperty("--total", edicoes.length);
+  document.querySelector("#edicao").textContent =
+    numero + " / " + String(edicoes.length).padStart(2, "0");
+  document.querySelector("#especie").textContent =
+    "Edição " + numero + "  /  " + edicao.flor;
+  const destaques = edicao.produtos
+    .map((id) => produtos.find((p) => p.id === id))
+    .filter(Boolean);
+  painel.innerHTML = [...new Set([...destaques, ...produtos])]
+    .slice(0, 2)
+    .map((p) => vitrine(p, true))
     .join("");
+  desenhar(arte, edicao);
+  atualizarEstudo();
   if (passo && !reduzir.matches) {
-    arte.animate(
-      [
-        { rotate: passo * 6 + "deg", opacity: 0.46 },
-        { rotate: "0deg", opacity: 1 },
-      ],
-      { duration: 660, easing: "cubic-bezier(.17,.84,.23,1)" },
-    );
-    painel.animate(
-      [
-        { translate: passo * 15 + "%", opacity: 0.25 },
-        { translate: 0, opacity: 1 },
-      ],
-      { duration: 440, easing: "ease-out" },
+    painel.querySelectorAll(".foto img").forEach((foto, i) =>
+      foto.animate(
+        [
+          {
+            opacity: 0,
+            transform:
+              "translateX(" + passo * 25 + "%) rotate(" + passo * 12 + "deg)",
+          },
+          { opacity: 1, transform: "none" },
+        ],
+        {
+          duration: 630,
+          delay: i * 55,
+          easing: "cubic-bezier(.14,.85,.26,1)",
+          fill: "backwards",
+        },
+      ),
     );
   }
 }
@@ -47,24 +60,35 @@ trocar();
 document
   .querySelectorAll("[data-passo]")
   .forEach((b) => (b.onclick = () => trocar(+b.dataset.passo)));
+capa.onkeydown = (e) => {
+  if (e.altKey || e.metaKey || e.ctrlKey) return;
+  if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+    e.preventDefault();
+    trocar(e.key === "ArrowLeft" ? -1 : 1);
+  }
+};
 
+new IntersectionObserver(([entrada]) =>
+  arte.classList.toggle("pausa", !entrada.isIntersecting),
+).observe(arte);
+let inicio;
 capa.onpointermove = (e) => {
   if (reduzir.matches || e.pointerType === "touch") return;
-  const x = e.clientX / innerWidth - 0.5;
-  arte.style.rotate = x * 4 + "deg";
+  arte.style.rotate = (e.clientX / innerWidth - 0.48) * 4 + "deg";
 };
 capa.onpointerleave = () => (arte.style.rotate = "");
-let inicio;
-capa.addEventListener("touchstart", (e) => (inicio = e.touches[0]), {
-  passive: true,
-});
+capa.addEventListener(
+  "touchstart",
+  (e) => (inicio = e.touches.length === 1 ? e.touches[0] : null),
+  { passive: true },
+);
 capa.addEventListener(
   "touchend",
   (e) => {
     if (!inicio) return;
     const dx = inicio.clientX - e.changedTouches[0].clientX;
     const dy = inicio.clientY - e.changedTouches[0].clientY;
-    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 2)
+    if (Math.abs(dx) > 58 && Math.abs(dx) > Math.abs(dy) * 2)
       trocar(Math.sign(dx));
     inicio = null;
   },

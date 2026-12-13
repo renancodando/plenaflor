@@ -33,6 +33,7 @@
     />
     <link rel="stylesheet" href="loja.css" />
     <link rel="stylesheet" href="editorial.css" />
+    <link rel="stylesheet" href="estudo.css" />
     <script type="module" src="editorial.js"></script>
   </head>
   <body>
@@ -60,19 +61,63 @@
     <main>
       <section class="capa" aria-label="Editorial floral">
         <div class="arte" aria-hidden="true"></div>
-        <h1>Em<br />plena<br /><i>flor.</i></h1>
+        <div class="indice">
+          <span class="florete" aria-hidden="true"></span
+          ><span id="especie"></span>
+        </div>
+        <h1><span>Em</span><span>plena</span><i>flor.</i></h1>
+        <button class="lupa" aria-label="Ver de perto" aria-haspopup="dialog">
+          <svg viewBox="0 0 116 116" aria-hidden="true">
+            <defs>
+              <path
+                id="circulo"
+                d="M58,58m-41,0a41,41 0 1,1 82,0a41,41 0 1,1 -82,0"
+              />
+            </defs>
+            <text>
+              <textPath href="#circulo" textLength="257">
+                VER DE PERTO ✦ VER DE PERTO ✦
+              </textPath>
+            </text>
+          </svg>
+          <svg
+            viewBox="0 0 40 40"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <circle cx="17" cy="17" r="12" />
+            <path d="m26 26 10 10M17 11v12m-6-6h12" />
+          </svg>
+        </button>
         <a class="chamada" href="#colecao"
           >Comprar buquês <span aria-hidden="true">→</span></a
         >
         <div class="folhear">
           <span id="edicao" aria-live="polite"></span
+          ><span class="trilha" aria-hidden="true"></span
           ><button aria-label="Edição anterior" data-passo="-1">←</button
           ><button aria-label="Próxima edição" data-passo="1">→</button>
         </div>
         <aside aria-label="Destaques do catálogo"></aside>
       </section>
       <section id="colecao" aria-labelledby="titulo">
-        <h2 id="titulo">Os <i>buquês.</i></h2>
+        <div class="cabecalho-colecao">
+          <h2 id="titulo">Os <i>buquês.</i></h2>
+          <button class="atalho" data-cartao>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 32 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+            >
+              <rect x="1" y="1" width="30" height="22" />
+              <path d="m1 1 15 13L31 1" /></svg
+            >Escrever cartão
+          </button>
+        </div>
         <div class="filtros" role="group" aria-label="Filtrar buquês"></div>
         <div class="grade"></div>
       </section>
@@ -85,6 +130,50 @@
     <dialog aria-labelledby="painel-titulo">
       <button class="fechar" aria-label="Fechar">×</button>
       <div class="conteudo"></div>
+    </dialog>
+    <dialog id="estudo" aria-labelledby="flor">
+      <div class="faixa">
+        <span class="marca">RNCWEB</span
+        ><button class="voltar" autofocus>
+          Voltar à capa <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <div class="dupla">
+        <div class="prancha">
+          <button
+            class="amostra"
+            aria-label="Ampliar flor"
+            aria-pressed="false"
+          ></button>
+          <div class="ajustar">
+            <button aria-label="Diminuir ampliação">−</button>
+            <input
+              type="range"
+              aria-label="Ampliação da flor"
+              min="1"
+              max="2.5"
+              step="0.1"
+              value="1"
+            />
+            <button aria-label="Aumentar ampliação">+</button>
+          </div>
+        </div>
+        <div class="ficha">
+          <div class="indice">
+            <span class="florete" aria-hidden="true"></span
+            ><span class="numero"></span>
+          </div>
+          <h2 id="flor" aria-live="polite"></h2>
+          <em class="genero"></em>
+          <p class="nota"></p>
+          <button class="presente"></button>
+          <div class="navegar">
+            <button data-passo="-1" aria-label="Flor anterior">←</button
+            ><span>Folhear</span
+            ><button data-passo="1" aria-label="Próxima flor">→</button>
+          </div>
+        </div>
+      </div>
     </dialog>
   </body>
 </html>

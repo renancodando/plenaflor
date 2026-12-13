@@ -297,10 +297,10 @@ footer .marca {
   transition: rotate 0.85s cubic-bezier(0.18, 0.8, 0.27, 1);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .arte canvas:nth-child(2) {
+  .arte .camada-1 {
     animation: brisa 8s ease-in-out infinite alternate;
   }
-  .arte canvas:last-child {
+  .arte .camada-2 {
     animation: brisa 5.7s -3s ease-in-out infinite alternate-reverse;
   }
   @keyframes brisa {
@@ -318,7 +318,8 @@ footer .marca {
     1.16em/1 Arial,
     sans-serif;
 }
-.arte.pausa canvas {
+.arte.pausa canvas,
+body:has(dialog[open]) .arte canvas {
   animation-play-state: paused;
 }
 @media (prefers-reduced-motion: no-preference) {

@@ -1,0 +1,410 @@
+.indice {
+  display: flex;
+  gap: 0.75em;
+  align-items: center;
+  text-transform: uppercase;
+  font: 650 clamp(11px, 1vw, 21px) / 1.3 var(--texto);
+  letter-spacing: 0.115em;
+  white-space: pre;
+}
+.florete {
+  width: 1.5em;
+  aspect-ratio: 1;
+  background: repeating-conic-gradient(
+    var(--cor) 0deg 13deg,
+    transparent 14deg 30deg
+  );
+  border-radius: 50%;
+}
+.capa > .indice {
+  position: absolute;
+  left: var(--margem);
+  top: 4%;
+}
+h1 {
+  top: 10%;
+  font-size: min(13.85cqw, 22cqh);
+}
+h1 span {
+  display: block;
+}
+body {
+  transition: background-color 0.65s;
+}
+.lupa {
+  position: absolute;
+  z-index: 2;
+  left: 69%;
+  top: 71%;
+  translate: -50% -50%;
+  width: clamp(84px, 8.65cqw, 172px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--tinta);
+  color: var(--papel);
+  transition:
+    background 0.4s,
+    scale 0.5s cubic-bezier(0.25, 1.8, 0.46, 1);
+}
+.lupa svg {
+  position: absolute;
+  width: 100%;
+  fill: currentColor;
+  font: 650 10.7px var(--texto);
+  letter-spacing: 0.1em;
+}
+.lupa svg + svg {
+  width: 39%;
+  fill: none;
+  transition: rotate 0.5s cubic-bezier(0.2, 1.7, 0.35, 1);
+}
+.lupa:is(:focus-visible, :hover) {
+  background: var(--cor);
+  scale: 1.08;
+}
+.lupa:is(:focus-visible, :hover) svg + svg {
+  rotate: -45deg;
+}
+.folhear {
+  gap: 0.9em;
+}
+.folhear span {
+  margin-right: 0;
+}
+.trilha {
+  width: 6.6cqw;
+  background: #0003;
+  height: 2px;
+}
+.trilha:before {
+  content: "";
+  display: block;
+  height: 100%;
+  width: calc(100% / var(--total));
+  background: var(--cor);
+  translate: calc(var(--pagina) * 100%);
+  transition: translate 0.58s cubic-bezier(0.2, 0.85, 0.23, 1);
+}
+.folhear button {
+  font: clamp(24px, 2.7vw, 54px) Arial;
+  min-width: 44px;
+  width: 1.25em;
+}
+.chamada {
+  border: 0;
+}
+.chamada:before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 0.08em;
+  background: currentColor;
+  width: 100%;
+  transform-origin: left;
+}
+.cabecalho-colecao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.atalho {
+  display: flex;
+  align-items: center;
+  gap: 0.58em;
+  font-size: clamp(15px, 1.36vw, 26px);
+  letter-spacing: -0.04em;
+}
+.atalho svg {
+  width: 1.6em;
+  transition: rotate 0.4s;
+}
+.atalho:hover svg {
+  rotate: -12deg;
+}
+#estudo {
+  inset: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--papel);
+  transition: background 0.48s;
+}
+#estudo[open] {
+  animation: iris 0.62s cubic-bezier(0.2, 0.7, 0.19, 1);
+}
+.faixa {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 3.1vw;
+  border-bottom: 1px solid;
+}
+.faixa .marca {
+  font-size: clamp(26px, 3.3vw, 72px);
+}
+.voltar {
+  font: 550 clamp(14px, 1.4vw, 26px) var(--texto);
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  letter-spacing: -0.05em;
+}
+.voltar span {
+  font: 1.6em Arial;
+}
+.dupla {
+  display: grid;
+  grid-template-columns: 56% 44%;
+  min-height: calc(100svh - max(74px, 3.3vw + 30px));
+}
+.prancha {
+  min-height: 470px;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 50% 44%,
+    color-mix(in srgb, var(--cor) 22%, var(--papel)),
+    var(--papel)
+  );
+  border-right: 1px solid;
+}
+.amostra {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+.amostra:focus-visible {
+  outline-offset: -5px;
+}
+.amostra[aria-pressed="true"] {
+  cursor: grab;
+  touch-action: none;
+}
+.amostra[aria-pressed="true"]:active {
+  cursor: grabbing;
+}
+.amostra canvas {
+  position: absolute;
+  width: min(113%, 105svh);
+  translate: var(--x, 0) var(--y, 0);
+  scale: var(--zoom, 1);
+  transition: scale 0.5s cubic-bezier(0.21, 0.77, 0.24, 1);
+  pointer-events: none;
+}
+.ajustar {
+  position: absolute;
+  bottom: 3%;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  background: var(--papel);
+  border: 1px solid;
+  border-radius: 60px;
+  padding-inline: 6px;
+}
+.ajustar button {
+  font-size: 22px;
+  width: 44px;
+}
+.ajustar input {
+  accent-color: var(--cor);
+  cursor: pointer;
+  width: 105px;
+  min-height: 34px;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+.ficha {
+  padding: 5vw 4vw;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.ficha h2 {
+  font-size: 7vw;
+  margin: 4vw 0 0;
+  line-height: 1.12;
+  padding: 0;
+}
+.genero {
+  font: italic 3vw var(--titulo);
+  color: var(--cor);
+  letter-spacing: -0.05em;
+}
+.nota {
+  font-size: clamp(16px, 1.52vw, 31px);
+  letter-spacing: -0.029em;
+  max-width: 37ch;
+  margin: 1.7em 0;
+}
+.presente {
+  font-weight: 600;
+  font-size: clamp(17px, 1.62vw, 34px);
+  letter-spacing: -0.04em;
+  color: var(--cor);
+  border-bottom: 2px solid;
+}
+.navegar {
+  margin-top: 3.5vw;
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  font-size: clamp(14px, 1.3vw, 26px);
+}
+.navegar button {
+  width: 48px;
+  font: 28px Arial;
+}
+.navegar button:hover,
+.voltar:hover {
+  color: var(--cor);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lupa svg:first-child {
+    animation: girar 23s linear infinite;
+  }
+  .arte.pausa ~ .lupa svg:first-child,
+  body:has(dialog[open]) .lupa svg:first-child {
+    animation-play-state: paused;
+  }
+  .chamada:hover:before {
+    animation: risco 0.65s ease;
+  }
+  h1 > :is(span, i) {
+    animation: compor 0.88s cubic-bezier(0.14, 0.82, 0.23, 1) backwards;
+  }
+  h1 span:nth-child(2) {
+    animation-delay: 0.07s;
+  }
+  h1 i {
+    animation-delay: 0.12s;
+  }
+  @supports (animation-timeline: view()) {
+    .grade .item {
+      animation: revelar linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+@keyframes iris {
+  from {
+    clip-path: circle(0% at 69% 72%);
+  }
+  to {
+    clip-path: circle(130% at 69% 72%);
+  }
+}
+@keyframes revelar {
+  from {
+    translate: 0 6%;
+    clip-path: inset(0 0 22%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes girar {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes compor {
+  from {
+    translate: -0.1em 0.25em;
+    opacity: 0;
+    clip-path: inset(-30% -50% 90% -30%);
+  }
+  to {
+    clip-path: inset(-30% -50% -50% -30%);
+  }
+}
+@keyframes risco {
+  0% {
+    scale: 1 1;
+    transform-origin: right;
+  }
+  48% {
+    scale: 0 1;
+    transform-origin: right;
+  }
+  49% {
+    scale: 0 1;
+    transform-origin: left;
+  }
+  100% {
+    scale: 1 1;
+  }
+}
+@media (max-width: 760px) {
+  .indice {
+    font-size: clamp(9px, 2.45vw, 14px);
+    letter-spacing: 0.07em;
+  }
+  .capa > .indice {
+    top: 2.5%;
+  }
+  h1 {
+    top: 7%;
+    font-size: min(19.7vw, 12.85cqh);
+  }
+  .chamada {
+    bottom: 46%;
+  }
+  .lupa {
+    left: 58%;
+    top: 55%;
+    width: clamp(62px, 18vw, 104px);
+  }
+  .folhear {
+    gap: 1vw;
+  }
+  .trilha {
+    display: none;
+  }
+  .dupla {
+    display: block;
+  }
+  .prancha {
+    min-height: 0;
+    height: clamp(280px, 44svh, 105vw);
+    border: 0;
+    border-bottom: 1px solid;
+  }
+  .amostra canvas {
+    width: min(110%, 60svh);
+  }
+  .faixa {
+    padding: 6px 5vw;
+  }
+  .ficha {
+    padding: 7vw 6vw;
+  }
+  .ficha h2 {
+    font-size: 14vw;
+  }
+  .genero {
+    font-size: 7vw;
+  }
+  .nota {
+    margin: 1em 0;
+  }
+  .ajustar {
+    bottom: 4%;
+  }
+  .navegar {
+    align-self: center;
+  }
+}

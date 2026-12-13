@@ -36,7 +36,7 @@ export function iniciar() {
     filtros.append(botao);
   }
   filtrar("Todos");
-  montarPainel();
+  return montarPainel();
 }
 
 function montarPainel() {
@@ -253,13 +253,17 @@ function montarPainel() {
     );
   }
   let ultimo;
+  function escolher(produto) {
+    ultimo = produto;
+    detalhe(produto);
+  }
   document.addEventListener("click", (e) => {
     const item = e.target.closest("[data-id]");
     if (item) {
-      ultimo = produtos.find((p) => p.id === item.dataset.id);
-      detalhe(ultimo);
+      escolher(produtos.find((p) => p.id === item.dataset.id));
     }
     if (e.target.closest(".sacola,[data-sacola]")) sacola();
     if (e.target.closest("[data-cartao]")) escrever();
   });
+  return escolher;
 }

@@ -2,6 +2,7 @@ export function ilustrador() {
   let cancelar;
   return function renderizar(destino, edicao, detalhe = false) {
     cancelar?.();
+    if (!destino) return;
     const largura = destino.clientWidth;
     const escala = detalhe
       ? Math.max(3, Math.min(6, (largura * devicePixelRatio) / 240))
@@ -18,7 +19,37 @@ export function ilustrador() {
     );
     function mostrar() {
       if (!ativo) return;
-      destino.replaceChildren(...telas);
+      const antigas = [...destino.querySelectorAll("canvas:not(.saindo)")];
+      const suave = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      for (const tela of antigas) {
+        if (!suave) {
+          tela.remove();
+          continue;
+        }
+        tela.classList.add("saindo");
+        const fim = tela.animate(
+          [{ opacity: 1 }, { opacity: 0, scale: ".94", rotate: "-4deg" }],
+          { duration: 400, fill: "forwards" },
+        );
+        fim.onfinish = () => tela.remove();
+      }
+      destino.append(...telas);
+      telas.forEach((tela, i) => {
+        tela.className = "camada-" + i;
+        if (!suave) return;
+        tela.animate(
+          [
+            { opacity: 0, transform: "translateY(5%) rotate(5deg) scale(.88)" },
+            { opacity: 1, transform: "none" },
+          ],
+          {
+            duration: detalhe ? 580 : 760,
+            delay: i * 60,
+            easing: "cubic-bezier(.15,.84,.16,1)",
+            fill: "backwards",
+          },
+        );
+      });
       destino.dataset.flor = edicao.tipo;
     }
     async function local() {
