@@ -1,35 +1,90 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Em plena flor — RNCWEB</title>
-<meta name="author" content="RNCWEB">
-<meta name="description" content="Descubra a coleção de buquês RNCWEB, escreva um cartão e confirme o pedido com a floricultura pelo WhatsApp.">
-<link rel="preload" href="fontes/bodoni-moda-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="loja.css">
-<link rel="stylesheet" href="editorial.css">
-<script type="module" src="editorial.js"></script>
-</head>
-<body>
-<header>
-<button class="menu" aria-haspopup="dialog"><span aria-hidden="true"></span>Menu</button>
-<a class="marca" href="./">RNCWEB</a>
-<button class="sacola" aria-haspopup="dialog"><svg width="28" height="32" viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 9h18l2 17q0 2-2 2H4q-2 0-2-2zM8 9V6a5 5 0 0 1 10 0v3"/></svg><span>Sacola (<b id="total">0</b>)</span></button>
-</header>
-<main>
-<section class="capa" aria-label="Editorial floral">
-<div class="arte" aria-hidden="true"></div>
-<h1>Em<br>plena<br><i>flor.</i></h1>
-<a class="chamada" href="#colecao">Comprar buquês <span aria-hidden="true">→</span></a>
-<div class="folhear"><span id="edicao" aria-live="polite"></span><button aria-label="Edição anterior" data-passo="-1">←</button><button aria-label="Próxima edição" data-passo="1">→</button></div>
-<aside aria-label="Destaques do catálogo"></aside>
-</section>
-<section id="colecao" aria-labelledby="titulo">
-<h2 id="titulo">Os <i>buquês.</i></h2>
-<div class="filtros" role="group" aria-label="Filtrar buquês"></div>
-<div class="grade"></div>
-</section>
-</main>
-<footer><a class="marca" href="#">RNCWEB</a><button data-cartao>Escrever cartão</button><a href="#">Voltar ao topo ↑</a></footer>
-<dialog aria-labelledby="painel-titulo"><button class="fechar" aria-label="Fechar">×</button><div class="conteudo"></div></dialog>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Em plena flor — RNCWEB</title>
+    <meta name="author" content="RNCWEB" />
+    <link rel="icon" href="data:," />
+    <link
+      rel="preload"
+      href="fontes/bodoni-moda-latin-800-italic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fontes/archivo-black-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <meta
+      name="description"
+      content="Descubra a coleção de buquês RNCWEB, escreva um cartão e confirme o pedido com a floricultura pelo WhatsApp."
+    />
+    <link
+      rel="preload"
+      href="fontes/bodoni-moda-latin-800-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="loja.css" />
+    <link rel="stylesheet" href="editorial.css" />
+    <script type="module" src="editorial.js"></script>
+  </head>
+  <body>
+    <header>
+      <button class="menu" aria-haspopup="dialog">
+        <span aria-hidden="true"></span>Menu
+      </button>
+      <a class="marca" href="./">RNCWEB</a>
+      <button class="sacola" aria-haspopup="dialog">
+        <svg
+          width="28"
+          height="32"
+          viewBox="0 0 26 30"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          aria-hidden="true"
+        >
+          <path
+            d="M4 9h18l2 17q0 2-2 2H4q-2 0-2-2zM8 9V6a5 5 0 0 1 10 0v3"
+          /></svg
+        ><span>Sacola (<b id="total">0</b>)</span>
+      </button>
+    </header>
+    <main>
+      <section class="capa" aria-label="Editorial floral">
+        <div class="arte" aria-hidden="true"></div>
+        <h1>Em<br />plena<br /><i>flor.</i></h1>
+        <a class="chamada" href="#colecao"
+          >Comprar buquês <span aria-hidden="true">→</span></a
+        >
+        <div class="folhear">
+          <span id="edicao" aria-live="polite"></span
+          ><button aria-label="Edição anterior" data-passo="-1">←</button
+          ><button aria-label="Próxima edição" data-passo="1">→</button>
+        </div>
+        <aside aria-label="Destaques do catálogo"></aside>
+      </section>
+      <section id="colecao" aria-labelledby="titulo">
+        <h2 id="titulo">Os <i>buquês.</i></h2>
+        <div class="filtros" role="group" aria-label="Filtrar buquês"></div>
+        <div class="grade"></div>
+      </section>
+    </main>
+    <footer>
+      <a class="marca" href="#">RNCWEB</a
+      ><button data-cartao>Escrever cartão</button
+      ><a href="#">Voltar ao topo ↑</a>
+    </footer>
+    <dialog aria-labelledby="painel-titulo">
+      <button class="fechar" aria-label="Fechar">×</button>
+      <div class="conteudo"></div>
+    </dialog>
+  </body>
+</html>
