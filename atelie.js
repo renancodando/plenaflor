@@ -1,3 +1,4 @@
+import { organizar, salvarPoster } from "./composicao.js";
 import { edicoes } from "./edicoes.js";
 import { loja, produtos } from "./catalogo.js";
 
@@ -74,6 +75,20 @@ export function iniciarAtelie(escolher) {
     }
     quadro = requestAnimationFrame(animar);
   }
+  const rotular = organizar(tela, posicoes, () => {
+    cancelAnimationFrame(quadro);
+    desenhar();
+  });
+  const salvar = secao.querySelector("#salvar");
+  salvar.onclick = () => {
+    cancelAnimationFrame(quadro);
+    desenhar();
+    salvarPoster(
+      tela,
+      selecao.map((i) => edicoes[i].flor),
+      cor,
+    );
+  };
   const flores = edicoes.map(({ flor, tipo }, i) => {
     const botao = document.createElement("button");
     botao.innerHTML = `<canvas aria-hidden="true" width="144" height="144"></canvas><span>${flor}</span>`;
@@ -117,7 +132,9 @@ export function iniciarAtelie(escolher) {
     });
     secao
       .querySelectorAll(".fitas button")
-      .forEach((b) => b.setAttribute("aria-pressed", b.ariaLabel === cor));
+      .forEach((b) =>
+        b.setAttribute("aria-pressed", b.getAttribute("aria-label") === cor),
+      );
     const texto = `Olá! Gostaria de um orçamento para o arranjo que montei no ateliê Em plena flor.\nFlores: ${nomes}.\nFita de cetim: ${cor}.\nQuais são as opções de tamanho, preço e disponibilidade?`;
     secao.querySelector(".orcamento").href =
       "https://wa.me/" + loja.telefone + "?text=" + encodeURIComponent(texto);
@@ -131,7 +148,8 @@ export function iniciarAtelie(escolher) {
     }
     anterior = novas;
     novas = posicoes.map((_, i) => escolhidas[i % escolhidas.length].tipo);
-    if (preparou) transicao();
+    rotular(posicoes.map((_, i) => escolhidas[i % escolhidas.length].flor));
+    if (tela.hasAttribute("data-pronto")) transicao();
   }
   atualizar();
   function guardar({ chave, parte }) {
@@ -140,6 +158,8 @@ export function iniciarAtelie(escolher) {
     if (miniatura) miniatura.getContext("2d").drawImage(parte, 0, 0, 144, 144);
     if (partes.size === edicoes.length + fitas.size + 1) {
       tela.dataset.pronto = "";
+      salvar.disabled = false;
+      secao.querySelector("#recompor").disabled = false;
       anterior = [];
       transicao();
     }
@@ -182,7 +202,7 @@ export function iniciarAtelie(escolher) {
       visivel = entrada.isIntersecting;
       if (visivel && !preparou) preparar();
     },
-    { rootMargin: "160px" },
+    { rootMargin: "0px" },
   );
   observador.observe(secao);
 }
