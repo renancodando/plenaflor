@@ -1,9 +1,9 @@
 import { loja, produtos } from "./catalogo.js";
-const dinheiro = (n) => "R$ " + n.toLocaleString("pt-BR");
+const dinheiro = (n) => n===null?'a confirmar':"R$ " + n.toLocaleString("pt-BR");
 function foto(p, adiar = false) {
-  const base = "produtos/" + p.id;
-  const imagem = `<img width="418" height="418" ${adiar ? "data-src" : "src"}="${base}.webp" alt="${p.flores}" fetchpriority="${adiar ? "auto" : "high"}" loading="${adiar ? "lazy" : "eager"}">`;
-  if (!p.avif) return imagem;
+  const base = "produtos/" + (p.imagem||p.id);
+  const imagem = `<img width="418" height="418" ${adiar ? "data-src" : "src"}="${p.foto||base+".webp"}" alt="${p.flores}" fetchpriority="${adiar ? "auto" : "high"}" loading="${adiar ? "lazy" : "eager"}">`;
+  if (!p.avif || p.foto) return imagem;
   return `<picture><source type="image/avif" ${adiar ? "data-srcset" : "srcset"}="${base}.avif">${imagem}</picture>`;
 }
 
@@ -197,7 +197,7 @@ function montarPainel() {
         .map((p) => {
           const n = quantidades.get(p.id);
           return `<div class="linha produto">
- <img src="produtos/${p.id}.webp" alt=""><div><strong>${p.nome}</strong>
+ <img src="${p.foto||"produtos/"+(p.imagem||p.id)+".webp"}" alt=""><div><strong>${p.nome}</strong>
  <div class="ajuste"><button aria-label="${n === 1 ? "Remover" : "Diminuir"} ${p.nome}" data-menos="${p.id}">−</button>${n}<button aria-label="Aumentar ${p.nome}" data-mais="${p.id}" ${n === 99 ? "disabled" : ""}>+</button></div>
  </div><b>${dinheiro(n * p.preco)}</b></div>`;
         })
@@ -232,7 +232,7 @@ function montarPainel() {
       painel.querySelector("#destino").hidden = !entregar;
       campos.bairro.disabled = !entregar;
       campos.bairro.required = entregar;
-      valor = subtotal + (entregar ? loja.entrega : 0);
+      valor = entregar&&loja.entrega===null?null:subtotal+(entregar?loja.entrega:0);
       painel.querySelector("#valor").textContent = dinheiro(valor);
     }
     form.oninput = recalcular;
@@ -259,7 +259,7 @@ function montarPainel() {
       ]
         .filter(Boolean)
         .join("\n");
-      import('./rnc-checkout.js').then(({abrirCheckout})=>abrirCheckout({texto,telefone:loja.telefone,centavos:Math.round(valor*100),entrega:envio==='entrega',dados:{bairro:bairro.trim(),data,cartao}})).catch(()=>alert('Não foi possível abrir o checkout. Tente novamente.'));
+      import('./rnc-checkout.js').then(({abrirCheckout})=>abrirCheckout({texto,telefone:loja.telefone,centavos:valor===null?null:Math.round(valor*100),entrega:envio==='entrega',dados:{bairro:bairro.trim(),data,cartao}})).catch(()=>alert('Não foi possível abrir o checkout. Tente novamente.'));
     };
     painel.querySelectorAll("[data-menos],[data-mais]").forEach(
       (b) =>

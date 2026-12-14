@@ -143,7 +143,7 @@ export function iniciarAtelie(escolher) {
     resumo.replaceChildren();
     if (sugestao) {
       const ver = document.createElement("button");
-      ver.innerHTML = `<img loading="lazy" width="58" height="58" alt="" src="produtos/${sugestao.id}.webp"><span><small>Do catálogo</small>${sugestao.nome} · R$ ${sugestao.preco}</span><span aria-hidden="true">→</span>`;
+      ver.innerHTML = `<img loading="lazy" width="58" height="58" alt="" src="${sugestao.foto||"produtos/"+(sugestao.imagem||sugestao.id)+".webp"}"><span><small>Do catálogo</small>${sugestao.nome} · R$ ${sugestao.preco}</span><span aria-hidden="true">→</span>`;
       ver.onclick = () => escolher(sugestao);
       resumo.append(ver);
     }

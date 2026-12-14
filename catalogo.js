@@ -81,3 +81,5 @@ export const produtos = [
     fundo: "#dce2bf",
   },
 ];
+
+if(window.RNCAdmin){const d=window.RNCAdmin;loja.nome=d.config.nome;loja.telefone=d.config.whatsapp;loja.entrega=d.config.freteCentavos===null?null:d.config.freteCentavos/100;produtos.splice(0,produtos.length,...d.produtos.filter(p=>p.ativo).map(p=>({id:p.id,nome:p.nome,flores:p.descricao,grupo:p.categoria,preco:p.precos[0]/100,fundo:p.fundo,imagem:p.imagem,foto:p.foto,avif:p.avif})));}
