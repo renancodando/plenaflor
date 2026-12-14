@@ -10,7 +10,7 @@ Vitrine editorial em HTML, CSS e módulos JavaScript. Para testar, sirva a pasta
 
 ## Capa
 
-A arte em três camadas é construída em Canvas por `botanica.js` e `buque.js`. O worker em `pintura.js` termina após a pintura. Sem OffscreenCanvas, a página distribui a tarefa por quadros. CSS controla o movimento e respeita a preferência por animações reduzidas. As fotos WebP são exclusivas dos produtos. As fontes locais têm licenças em `fontes/`.
+A arte em três camadas é construída em Canvas por `botanica.js` e `buque.js`. O worker em `pintura.js` termina após a pintura. Sem OffscreenCanvas, a página distribui a tarefa por quadros. CSS controla o movimento e respeita a preferência por animações reduzidas. As fotos AVIF e WebP são exclusivas dos produtos. As fontes locais têm licenças em `fontes/`.
 
 ## Edições e ateliê
 
@@ -19,6 +19,27 @@ A arte em três camadas é construída em Canvas por `botanica.js` e `buque.js`.
 - No ateliê, escolha entre uma e três espécies. Quando as três vagas estiverem preenchidas, uma nova escolha substitui a mais antiga. Arraste cada flor ou navegue com Tab e use as setas. Enter e Home restauram a posição de uma flor. Recompor cria novas posições para o conjunto.
 - Salvar pôster cria um PNG de 1080 × 1350 localmente. O link de orçamento abre o WhatsApp com a lista de espécies e a fita. A imagem fica com o visitante, que pode anexá-la à conversa. A composição é uma referência para o florista e não gera um item de preço fixo na sacola.
 - O módulo `montar.js` prepara os desenhos em camadas reutilizadas pelo ateliê. `composicao.js` cuida do posicionamento e da exportação. O desenho só é atualizado na interação. O processamento em segundo plano é encerrado ao terminar a montagem.
+
+## Manutenção da vitrine inicial
+
+A primeira edição já inclui os dois destaques no HTML. Após editar produtos, preços ou destaques, execute `node scripts/atualizar-capa.mjs` com Node 24 e versione o HTML atualizado. A opção `--check` verifica a sincronização sem gravar. Se os dados divergirem, o navegador atualiza os destaques ao iniciar. Quando são iguais, as imagens existentes permanecem no DOM.
+
+O campo opcional `avif: true` indica que há uma segunda versão em `produtos/<id>.avif`. Mantenha o WebP para navegadores sem AVIF. A fonte Archivo Black contém apenas os caracteres da assinatura RNCWEB. A Inter inclui os pesos de 400 a 700.
+
+## Desempenho mobile da vitrine
+
+Comparação de três execuções por revisão no mesmo servidor local, Lighthouse 12.8.2 e Chromium sem interface gráfica. Perfil mobile de 412 × 823, DPR 1,75, latência simulada de 150 ms e CPU com desaceleração de 4 vezes.
+
+| Revisão | Rodada | Desempenho | Acessibilidade | LCP | CLS | TBT |
+|---|---:|---:|---:|---:|---:|---:|
+| 74da901 | 1 | 79 | 100 | 3,027 s | 0 | 560 ms |
+| 74da901 | 2 | 93 | 100 | 3,035 s | 0,00094 | 118 ms |
+| 74da901 | 3 | 93 | 100 | 3,023 s | 0,00094 | 30 ms |
+| 1c06d12 | 1 | 98 | 100 | 2,273 s | 0,00094 | 30 ms |
+| 1c06d12 | 2 | 89 | 100 | 2,343 s | 0 | 371 ms |
+| 1c06d12 | 3 | 98 | 100 | 2,297 s | 0,00094 | 5 ms |
+
+O LCP mediano caiu de 3,03 s para 2,30 s. A soma dos bytes transferidos nas requisições registradas passou de 372.331 para 229.872, redução de 38,3%. Uma rodada ficou abaixo de 90 pontos em desempenho. O INP foi 72 ms em um teste separado de dez toques simulados com web-vitals, 390 × 844 e DPR 2. As medições de laboratório não garantem os mesmos resultados em produção.
 
 ## Testes da edição interativa
 
@@ -32,7 +53,7 @@ Lighthouse 12.8.2, perfil mobile padrão, Chromium headless e servidor HTTP loca
 | Montagem sob demanda | 75 | 100 | 2,87 s | 0 | 822 ms | 112 ms |
 | Priorização da vitrine e carregamento gradual da grade | 92 | 100 | 3,01 s | 0 | 138 ms | 112 ms |
 
-O LCP final ficou acima da meta de 2,5 s. O elemento registrado foi a foto de um produto em destaque. Se mudar os destaques da primeira edição, atualize também as duas dicas opcionais de pré-carregamento em `index.html`.
+Nessa etapa a foto de um produto em destaque foi o elemento de LCP. A tabela de desempenho mobile acima registra os testes após as otimizações.
 
 ## Histórico da versão anterior (c7fee1c)
 
