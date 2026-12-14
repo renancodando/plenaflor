@@ -259,11 +259,7 @@ function montarPainel() {
       ]
         .filter(Boolean)
         .join("\n");
-      window.open(
-        "https://wa.me/" + loja.telefone + "?text=" + encodeURIComponent(texto),
-        "_blank",
-        "noopener,noreferrer",
-      );
+      import('./rnc-checkout.js').then(({abrirCheckout})=>abrirCheckout({texto,telefone:loja.telefone,centavos:Math.round(valor*100),entrega:envio==='entrega',dados:{bairro:bairro.trim(),data,cartao}})).catch(()=>alert('Não foi possível abrir o checkout. Tente novamente.'));
     };
     painel.querySelectorAll("[data-menos],[data-mais]").forEach(
       (b) =>
